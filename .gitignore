@@ -6,7 +6,7 @@ data/scan-history.tsv
 data/parser-output/**/*.json
 !data/parser-output/.gitkeep
 !data/parser-output/**/.gitkeep
-reports/*.md
+reports/*
 !reports/.gitkeep
 output/*
 !output/.gitkeep
