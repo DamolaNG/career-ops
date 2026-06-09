@@ -1,7 +1,10 @@
 %-------------------------
-% Career-Ops LaTeX CV Template
-% Based on: Gabriel Sison / sb2nov resume template
-% License: MIT
+% Career-Ops LaTeX CV Template — "Damola" format
+% Based on: Gabriel Sison / sb2nov resume template (MIT)
+% Section order: Professional Summary -> Technical Skills -> Work Experience
+%                -> Personal Projects -> Education
+% Keep section names exactly as-is: generate-latex.mjs validates
+% Education / Work Experience / Personal Projects / Technical Skills.
 %------------------------
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%  Random Stuff %%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -37,10 +40,12 @@
 \raggedbottom
 \raggedright
 \setlength{\tabcolsep}{0in}
+% Section accent color (matches HTML template --blue)
+\definecolor{cvblue}{HTML}{0B3EA8}
 % Sections formatting
 \titleformat{\section}{
-  \vspace{-7pt}\scshape\raggedright\large\bfseries
-}{}{0em}{}[\color{black}\titlerule \vspace{0pt}]
+  \vspace{-7pt}\scshape\raggedright\large\bfseries\color{cvblue}
+}{}{0em}{}[\color{cvblue}\titlerule \vspace{0pt}]
 % Ensure that generate pdf is machine readable/ATS parsable
 \pdfgentounicode=1
 
@@ -81,9 +86,11 @@
 \begin{document}
     \begin{center}
         % NAME
-        {\Huge\scshape {{NAME}}}
-        % SUBHEADING
-        \\ {{CONTACT_LINE}}\\
+        {\Huge\scshape {{NAME}}} \\ \vspace{2pt}
+        % ROLE / TAGLINE
+        {\small\scshape\color{cvblue} {{ROLE}}} \\ \vspace{2pt}
+        % CONTACT (phone | location)
+        \small {{CONTACT_LINE}} \\ \vspace{2pt}
         \small
         % EMAIL
         \href{mailto:{{EMAIL_URL}}}{\raisebox{-0.2\height}\faEnvelope\  \underline{{{EMAIL_DISPLAY}}}} ~
@@ -93,11 +100,19 @@
         \href{{{GITHUB_URL}}}{\raisebox{-0.2\height}\faGithub\ \underline{{{GITHUB_DISPLAY}}}}
     \end{center}
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%  Education  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Education}
-  \resumeSubHeadingListStart
-{{EDUCATION}}
-  \resumeSubHeadingListEnd
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%  Professional Summary  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Professional Summary}
+\vspace{-3pt}
+\small{{{SUMMARY_TEXT}}}
+\vspace{-3pt}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%  Technical Skills  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Technical Skills}
+\vspace{-7pt}
+\begin{itemize}[leftmargin=0.15in, label={}]\small{\item{
+{{SKILLS}}
+}}
+\end{itemize}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%  Experience  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \section{Work Experience}
@@ -111,13 +126,10 @@
 {{PROJECTS}}
 \resumeSubHeadingListEnd
 
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%  Technical Skills  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\section{Technical Skills}
-\vspace{-7pt}
-\begin{itemize}
-[leftmargin=0.15in, label={}]\small{\item{
-{{SKILLS}}
-}}
-\end{itemize}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%  Education  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\section{Education}
+  \resumeSubHeadingListStart
+{{EDUCATION}}
+  \resumeSubHeadingListEnd
 
 \end{document}

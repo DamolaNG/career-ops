@@ -126,6 +126,10 @@ async function generatePDF() {
   // Read HTML to inject font paths as absolute file:// URLs
   let html = await readFile(inputPath, 'utf-8');
 
+  // Tag <html> with the paper format so the template can apply
+  // format-specific print styles (e.g. larger fonts on Letter).
+  html = html.replace(/<html\b/i, `<html data-pdf-format="${format}"`);
+
   // Resolve font paths relative to career-ops/fonts/
   const fontsDir = resolve(__dirname, 'fonts');
   html = html.replace(
